@@ -5,7 +5,7 @@ name: first workflow
 on: push
 
 jobs:
-  first-job:
+  first-jobb:
     runs-on: ubuntu-latest
 
     steps:
