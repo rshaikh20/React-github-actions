@@ -72,3 +72,17 @@ jobs:
 
 
       
+
+  deploy-job:
+    needs: [build-job, test-job, lint-job]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+        -name: "install vercel cli"
+        run: npm install -g vercel
+       - name: deploy to vercel
+        run: vercel --prod --token ${{ secrets.VERCEL_TOKEN}}
+
+ 
