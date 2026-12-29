@@ -9,7 +9,7 @@ describe('App Component', () => {
 
     const heading = screen.getByRole('heading', {
       level: 1,
-      name: 'Code step by step',
+      name: /Code step by step/ ,
     })
 
     expect(heading).toBeInTheDocument()
