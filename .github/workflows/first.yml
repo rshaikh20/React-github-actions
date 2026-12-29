@@ -63,6 +63,9 @@ jobs:
       - name: install dependency
         run: npm ci
 
+      - name: build application
+        run: npm run build
+
       - name: create artifacts
         uses: actions/upload-artifact@v4
         with:
@@ -70,19 +73,25 @@ jobs:
           path: dist/
           retention-days: 7
 
-
-      
-
   deploy-job:
-    needs: [build-job, test-job, lint-job]
+    needs: [build-job]
     runs-on: ubuntu-latest
 
     steps:
       - name: checkout
         uses: actions/checkout@v4
-        -name: "install vercel cli"
-        run: npm install -g vercel
-       - name: deploy to vercel
-        run: vercel --prod --token ${{ secrets.VERCEL_TOKEN}}
 
- 
+      - name: setup node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: install dependencies
+        run: npm ci
+
+      - name: install vercel cli
+        run: npm install -g vercel
+
+      - name: deploy to vercel
+        run: vercel --prod --token "${{ secrets.VERCEL_TOKEN }}"
