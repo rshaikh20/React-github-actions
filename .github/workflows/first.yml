@@ -94,4 +94,4 @@ jobs:
         run: npm install -g vercel
 
       - name: deploy to vercel
-        run: vercel --prod --token "${{ secrets.VERCEL_TOKEN }}"
+        run: vercel  --prod --yes --token "${{ secrets.VERCEL_TOKEN }}"
